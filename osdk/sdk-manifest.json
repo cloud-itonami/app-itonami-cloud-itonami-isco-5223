@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-522-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco5223",
+  "ontologySha256": "38dd35360a2681be86ef5a1edff334faaa77a7b15a932cbffdedfe54e5ad9093",
+  "ontologyMetadataSha256": "e21a4c38dabc01c1eab6879ef8edc6c31b3df5e02f44c61eea65ee3e48d3eec5",
+  "sdkTreeSha256": "a74fc98ed49caabfcf1380526d68023cfc89fc37c52c05f49f7aa0500a7afe79",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "dae477ca63be6943d617a54a7f8639dee840e0570f72f71e176bae2b016c35e8"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "aacc0bb3fddb1b8937c9540e2ef663f9b23ccadb6bdd8440ea1bd3c8a87e8acf"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "2e979d9bef253c7106751367bf6c8c60a6a5ca518bdd0d81484762b10624d74a"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditEntry.ts",
+      "sha256": "247813d9ba10fc72a8e62d3b95b21468265564d4f1baa88bcb43c6d4e019c28e"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernorPolicy.ts",
+      "sha256": "d7833d48770f2c8b57581336dfe7f252db3dbc75403f5917a122bc08e8319d44"
+    },
+    {
+      "path": "sdk/ontology/actions/recordShelfScan.ts",
+      "sha256": "b2ee1681b0cd24cf6821a753c4f3d9a79a1b59df9e08c1d3e60b4c1ed33898cf"
+    },
+    {
+      "path": "sdk/ontology/actions/signOffHighRiskAction.ts",
+      "sha256": "2948dd4ce5ed082a95897e1bd711b7944942870bcf3e2e398f7986bea5aeecf3"
+    },
+    {
+      "path": "sdk/ontology/actions/submitRobotProposal.ts",
+      "sha256": "cc4f27b64741059d7c45b223bd63133e59d00a6a9e7d562de30d9be469725681"
+    },
+    {
+      "path": "sdk/ontology/actions/updateInventoryRestock.ts",
+      "sha256": "328bc9e736152544bb2029ce9b8fa14caf52539ca28660f6b0d2b18a6d720dfa"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "6159f23e46e76facb57e516ac82e54bdd7b8a87e965ee92bd2ab2521a50899f2"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "04ffe95c2d20b49fb2b254dcbed3f708d562339f75a15f0eac33191821f8309d"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "d5acdca6abb4e5137d0ab409e5d50d43b5b4441e15d94bedff40f0e98aeb6b42"
+    },
+    {
+      "path": "sdk/ontology/objects/RetailFloorGovernor.ts",
+      "sha256": "6a5dc83bfd757c8bfea55b6fbba7bd79627d5b23904b5182604a1704746af81d"
+    },
+    {
+      "path": "sdk/ontology/objects/RobotActionProposal.ts",
+      "sha256": "96d31345f6cbe0f2a5e5277fdb6bc42a7c335ec38cb068a9fde44acf07a596be"
+    },
+    {
+      "path": "sdk/ontology/objects/SalesFloorInventory.ts",
+      "sha256": "e13876eb3d0f25bb403964d8b71c545c6bd0154c381cabc6ccd1416bf9622c68"
+    },
+    {
+      "path": "sdk/ontology/objects/ShelfScanRecord.ts",
+      "sha256": "34d700b53d39f515c212af3dbfc2cf6ae18912a6c4ece4e804836dfb83823129"
+    },
+    {
+      "path": "sdk/ontology/objects/ShopOperatorProfile.ts",
+      "sha256": "919a06984d3f4ffb29e01016604509a08ba680c6872ddc13629b179597e98ad3"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
