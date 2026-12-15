@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-5223
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.retailfloorsalesisco5223.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-5223")
+  (:iri-base "https://itonami.cloud/ns/retail-floor-sales-isco-5223#")
+
+  (class :retail-floor-sales-isco-5223/ShelfScanRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:retail-floor-sales-isco-5223/DomainGovernedArtifact])
+    (:primary-key :retail-floor-sales-isco-5223/entityId)
+    (:required [:retail-floor-sales-isco-5223/entityId :retail-floor-sales-isco-5223/aisleCode :retail-floor-sales-isco-5223/shelfPosition :retail-floor-sales-isco-5223/stockLevel :retail-floor-sales-isco-5223/priceTagVerified :retail-floor-sales-isco-5223/restockFlagged :retail-floor-sales-isco-5223/scanTimestamp])
+    (:invariant "forall proposal in RobotActionProposal: proposal.riskLevel in ['high','safety-critical'] implies proposal.governorDecision == 'pending-human")
+    (:meaning "Enforces that no high or safety-critical robot action proposal can be auto-approved; requires explicit human sign-off before execution."))
+
+  (class :retail-floor-sales-isco-5223/RetailFloorGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:retail-floor-sales-isco-5223/DomainGovernedArtifact])
+    (:primary-key :retail-floor-sales-isco-5223/entityId)
+    (:required [:retail-floor-sales-isco-5223/entityId :retail-floor-sales-isco-5223/governorLevel :retail-floor-sales-isco-5223/humanSignoffRequired :retail-floor-sales-isco-5223/storeOpeningHours :retail-floor-sales-isco-5223/lastPolicyUpdate :retail-floor-sales-isco-5223/active])
+    (:invariant "forall scan in ShelfScanRecord: scan.stockLevel >= 0 and scan.restockFlagged implies scan.stockLevel < inventoryItem.quantityOnHand")
+    (:meaning "Ensures that shelf scan records remain consistent with the current sales floor inventory state."))
+
+  (class :retail-floor-sales-isco-5223/RobotActionProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:retail-floor-sales-isco-5223/DomainGovernedArtifact])
+    (:primary-key :retail-floor-sales-isco-5223/entityId)
+    (:required [:retail-floor-sales-isco-5223/entityId :retail-floor-sales-isco-5223/actionType :retail-floor-sales-isco-5223/riskLevel :retail-floor-sales-isco-5223/proposedBy :retail-floor-sales-isco-5223/proposalTimestamp :retail-floor-sales-isco-5223/governorDecision])
+    (:invariant "forall entry in AuditLedgerEntry: entry.eventTimestamp is immutable and no update action targets AuditLedgerEntry")
+    (:meaning "Guarantees that audit ledger entries are append-only and cannot be modified after creation."))
+
+  (class :retail-floor-sales-isco-5223/SalesFloorInventory
+    (:extends [:kotoba/Resource])
+    (:implements [:retail-floor-sales-isco-5223/DomainGovernedArtifact])
+    (:primary-key :retail-floor-sales-isco-5223/entityId)
+    (:required [:retail-floor-sales-isco-5223/entityId :retail-floor-sales-isco-5223/productName :retail-floor-sales-isco-5223/skuCode :retail-floor-sales-isco-5223/unitPrice :retail-floor-sales-isco-5223/quantityOnHand :retail-floor-sales-isco-5223/lastRestockDate])
+    (:invariant "forall operator in ShopOperatorProfile: operator.signoffAuthority == false implies operator cannot be signoffOperator for any proposal with")
+    (:meaning "Defines the boundary of human operator authority over governor and robot actions."))
+
+  (class :retail-floor-sales-isco-5223/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:retail-floor-sales-isco-5223/DomainGovernedArtifact])
+    (:primary-key :retail-floor-sales-isco-5223/entityId)
+    (:required [:retail-floor-sales-isco-5223/entityId :retail-floor-sales-isco-5223/eventType :retail-floor-sales-isco-5223/actorId :retail-floor-sales-isco-5223/eventTimestamp :retail-floor-sales-isco-5223/details])
+    (:invariant "forall proposal in RobotActionProposal: proposal.governorDecision in ['approved','denied','pending-human-signoff'] and once denied, proposal")
+    (:meaning "Manages the state machine of robot action proposals from submission through governor review to execution or denial."))
+
+  (class :retail-floor-sales-isco-5223/ShopOperatorProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:retail-floor-sales-isco-5223/DomainGovernedArtifact])
+    (:primary-key :retail-floor-sales-isco-5223/entityId)
+    (:required [:retail-floor-sales-isco-5223/entityId :retail-floor-sales-isco-5223/operatorName :retail-floor-sales-isco-5223/shopId :retail-floor-sales-isco-5223/signoffAuthority :retail-floor-sales-isco-5223/lastActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Profile of the human shop operator who oversees the retail floor, reviews governor escalations, and manages the independent business."))
+
+  (relation :retail-floor-sales-isco-5223/governorGatesAction
+    (:from :retail-floor-sales-isco-5223/RetailFloorGovernor)
+    (:to :retail-floor-sales-isco-5223/RobotActionProposal)
+    (:foreign-key :retail-floor-sales-isco-5223/entityId))
+
+  (relation :retail-floor-sales-isco-5223/scanFeedsInventory
+    (:from :retail-floor-sales-isco-5223/ShelfScanRecord)
+    (:to :retail-floor-sales-isco-5223/SalesFloorInventory)
+    (:foreign-key :retail-floor-sales-isco-5223/entityId))
+
+  (relation :retail-floor-sales-isco-5223/actionLoggedInLedger
+    (:from :retail-floor-sales-isco-5223/RobotActionProposal)
+    (:to :retail-floor-sales-isco-5223/AuditLedgerEntry)
+    (:foreign-key :retail-floor-sales-isco-5223/entityId))
+
+  (relation :retail-floor-sales-isco-5223/operatorReviewsGovernor
+    (:from :retail-floor-sales-isco-5223/ShopOperatorProfile)
+    (:to :retail-floor-sales-isco-5223/RetailFloorGovernor)
+    (:foreign-key :retail-floor-sales-isco-5223/entityId))
+
+  (relation :retail-floor-sales-isco-5223/operatorSignsOffAction
+    (:from :retail-floor-sales-isco-5223/ShopOperatorProfile)
+    (:to :retail-floor-sales-isco-5223/RobotActionProposal)
+    (:foreign-key :retail-floor-sales-isco-5223/entityId))
+
+  (action :retail-floor-sales-isco-5223/approve-governor-policy
+    (:target :retail-floor-sales-isco-5223/RetailFloorGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the governor's policy configuration, including risk thresholds and human sign-off requirements."))
+
+  (action :retail-floor-sales-isco-5223/submit-robot-proposal
+    (:target :retail-floor-sales-isco-5223/RobotActionProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new action proposal from the shelf-scanning robot for governor review."))
+
+  (action :retail-floor-sales-isco-5223/sign-off-high-risk-action
+    (:target :retail-floor-sales-isco-5223/RobotActionProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Human operator approves a high or safety-critical robot action proposal."))
+
+  (action :retail-floor-sales-isco-5223/record-shelf-scan
+    (:target :retail-floor-sales-isco-5223/ShelfScanRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a new shelf scan event from the robot including stock level and price verification."))
+
+  (action :retail-floor-sales-isco-5223/update-inventory-restock
+    (:target :retail-floor-sales-isco-5223/SalesFloorInventory)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the quantity on hand and last restock date for a sales floor inventory item."))
+
+  (action :retail-floor-sales-isco-5223/append-audit-entry
+    (:target :retail-floor-sales-isco-5223/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record an immutable audit event in the ledger for traceability."))
+
+)
