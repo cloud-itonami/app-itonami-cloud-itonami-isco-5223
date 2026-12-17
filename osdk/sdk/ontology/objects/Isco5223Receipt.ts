@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SalesFloorInventory } from './SalesFloorInventory.js';
+import type { Isco5223SchemeEntry } from './Isco5223SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ShelfScanRecord {
+export namespace Isco5223Receipt {
   export type PropertyKeys =
-    | 'aisleCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'priceTagVerified'
-    | 'restockFlagged'
-    | 'scanTimestamp'
-    | 'shelfPosition'
-    | 'stockLevel'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly scanRecords: SalesFloorInventory.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco5223SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AisleCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly aisleCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +58,6 @@ export namespace ShelfScanRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,33 +70,39 @@ export namespace ShelfScanRecord {
     /**
      *   property status: active
      *
-     *   display name: 'PriceTagVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly priceTagVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RestockFlagged'
+     *   display name: 'ReceiptId'
      */
-    readonly restockFlagged: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ScanTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scanTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShelfPosition'
+     *   display name: 'RootCid'
      */
-    readonly shelfPosition: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StockLevel'
+     *   display name: 'SchemeEntryId'
      */
-    readonly stockLevel: $PropType['integer'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace ShelfScanRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ShelfScanRecord, ShelfScanRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco5223Receipt, Isco5223Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ShelfScanRecord.Props = keyof ShelfScanRecord.Props,
-  > = $Osdk.Instance<ShelfScanRecord, OPTIONS, K>;
+    K extends keyof Isco5223Receipt.Props = keyof Isco5223Receipt.Props,
+  > = $Osdk.Instance<Isco5223Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ShelfScanRecord.Props = keyof ShelfScanRecord.Props,
+    K extends keyof Isco5223Receipt.Props = keyof Isco5223Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ShelfScanRecord extends $ObjectTypeDefinition {
+export interface Isco5223Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ShelfScanRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco5223Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ShelfScanRecord.ObjectSet;
-    props: ShelfScanRecord.Props;
-    linksType: ShelfScanRecord.Links;
-    strictProps: ShelfScanRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ShelfScanRecord';
-    description: 'A single scan event produced by the shelf-scanning robot, capturing stock level, price-tag verification, and restock flagging for a specific shelf position.';
-    displayName: 'Shelf Scan Record';
+    objectSet: Isco5223Receipt.ObjectSet;
+    props: Isco5223Receipt.Props;
+    linksType: Isco5223Receipt.Links;
+    strictProps: Isco5223Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco5223Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-5223.';
+    displayName: 'ISCO-5223 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface ShelfScanRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      scanRecords: $ObjectMetadata.Link<SalesFloorInventory, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco5223SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AisleCode'
+       *   display name: 'CanonicalTargetId'
        */
-      aisleCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,12 +193,6 @@ export interface ShelfScanRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -204,33 +205,39 @@ export interface ShelfScanRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PriceTagVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      priceTagVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RestockFlagged'
+       *   display name: 'ReceiptId'
        */
-      restockFlagged: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScanTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      scanTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShelfPosition'
+       *   display name: 'RootCid'
        */
-      shelfPosition: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StockLevel'
+       *   display name: 'SchemeEntryId'
        */
-      stockLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface ShelfScanRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ShelfScanRecord';
+    rid: 'ri.Isco5223Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ShelfScanRecord = {
+export const Isco5223Receipt = {
   type: 'object',
-  apiName: 'ShelfScanRecord',
+  apiName: 'Isco5223Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ShelfScanRecord',
+    rid: 'ri.Isco5223Receipt',
   },
-} satisfies ShelfScanRecord & { internalDoNotUseMetadata: { rid: string } } as ShelfScanRecord;
+} satisfies Isco5223Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco5223Receipt;
