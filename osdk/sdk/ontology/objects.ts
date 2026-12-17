@@ -1,6 +1,6 @@
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { RetailFloorGovernor } from './objects/RetailFloorGovernor.js';
-export { RobotActionProposal } from './objects/RobotActionProposal.js';
-export { SalesFloorInventory } from './objects/SalesFloorInventory.js';
-export { ShelfScanRecord } from './objects/ShelfScanRecord.js';
-export { ShopOperatorProfile } from './objects/ShopOperatorProfile.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco5223ConceptNode } from './objects/Isco5223ConceptNode.js';
+export { Isco5223CrosswalkEdge } from './objects/Isco5223CrosswalkEdge.js';
+export { Isco5223Receipt } from './objects/Isco5223Receipt.js';
+export { Isco5223SchemeEntry } from './objects/Isco5223SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
